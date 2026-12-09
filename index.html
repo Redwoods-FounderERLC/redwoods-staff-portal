@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redwoods Staff Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101813;color:#fff;font-family:Arial,sans-serif}
+header{background:#193b28;padding:22px;text-align:center}
+header h1{color:#b6e4bd;margin:0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#14251b;padding:12px;gap:8px}
+button{background:#39794b;color:white;border:0;border-radius:7px;padding:12px;cursor:pointer}
+button:hover{background:#519c64}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:#1c2b21;border:1px solid #385640;border-radius:12px;padding:20px;margin:16px 0}
+input,select{width:100%;padding:12px;margin:8px 0;background:#101813;color:white;border:1px solid #55735b;border-radius:6px}
+.rank{padding:12px;border-bottom:1px solid #405344}
+.small{color:#b4c4b7;font-size:13px}
+.hidden{display:none}
+h2{color:#b6e4bd}
+footer{text-align:center;padding:25px;color:#aab8ad}
+</style>
+</head>
+<body>
+<header>
+<h1>🌲 Redwoods Staff Portal</h1>
+<p>Official Staff Management Center</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('ranks')">Staff Ranks</button>
+<button onclick="show('departments')">Departments</button>
+<button onclick="show('awards')">Admin of the Week</button>
+</nav>
+
+<main>
+<section id="login" class="card">
+<h2>Staff Portal Preview</h2>
+<p>This is a design preview. Secure staff login will be connected before launch.</p>
+<label>Preview access level</label>
+<select id="role">
+<option>Owner</option>
+<option>New Admin</option>
+<option>Admin</option>
+<option>Supervisor</option>
+<option>Head Admin</option>
+<option>Director Admin</option>
+<option>Management</option>
+<option>Management Admin</option>
+<option>Supervisor Management</option>
+<option>Head Management</option>
+<option>Management Manager</option>
+<option>Management Director</option>
+</select>
+<button onclick="enterPortal()">Preview Dashboard</button>
+<p class="small">Preview access does not grant real staff permissions.</p>
+</section>
+
+<div id="portal" class="hidden">
+<section id="dashboard" class="card">
+<h2>Welcome to Redwoods Staff!</h2>
+<p>Staff management dashboard</p>
+<p>Manage departments, view ranks, and recognize outstanding staff.</p>
+</section>
+
+<section id="ranks" class="card hidden">
+<h2>🌲 Official Staff Hierarchy</h2>
+<div class="rank">1. New Admin</div>
+<div class="rank">2. Admin</div>
+<div class="rank">3. Supervisor</div>
+<div class="rank">4. Head Admin</div>
+<div class="rank">5. Director Admin</div>
+<div class="rank">6. Management</div>
+<div class="rank">7. Management Admin</div>
+<div class="rank">8. Supervisor Management</div>
+<div class="rank">9. Head Management</div>
+<div class="rank">10. Management Manager</div>
+<div class="rank">11. Management Director</div>
+<div class="rank">👑 Owner</div>
+</section>
+
+<section id="departments" class="card hidden">
+<h2>Departments</h2>
+<div class="rank">User Support</div>
+<div class="rank">Moderator Team</div>
+<div class="rank">Mod Trainers</div>
+<div class="rank">Redwoods Police Department</div>
+<div class="rank">Community Staff</div>
+</section>
+
+<section id="awards" class="card hidden">
+<h2>🏆 Admin of the Week</h2>
+<p id="winner">No Admin of the Week has been selected yet.</p>
+<div id="ownerControls" class="hidden">
+<label>Select an admin</label>
+<input id="winnerName" placeholder="Enter admin username">
+<button onclick="chooseWinner()">Select Admin of the Week</button>
+</div>
+<p id="ownerMessage" class="small"></p>
+</section>
+</div>
+</main>
+
+<footer>© 2026 Redwoods Community</footer>
+
+<script>
+let currentRole="";
+
+function enterPortal(){
+currentRole=document.getElementById("role").value;
+document.getElementById("login").classList.add("hidden");
+document.getElementById("portal").classList.remove("hidden");
+document.getElementById("ownerControls").classList.toggle("hidden",currentRole!=="Owner");
+show("dashboard");
+}
+
+function show(section){
+["dashboard","ranks","departments","awards"].forEach(id=>{
+document.getElementById(id).classList.toggle("hidden",id!==section);
+});
+}
+
+function chooseWinner(){
+if(currentRole!=="Owner")return;
+let name=document.getElementById("winnerName").value.trim();
+if(!name)return;
+document.getElementById("winner").textContent="🏆 Admin of the Week: "+name;
+document.getElementById("winnerName").value="";
+}
+</script>
+</body>
+</html>
